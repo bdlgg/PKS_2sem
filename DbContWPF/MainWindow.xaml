@@ -26,11 +26,11 @@
             <TextBox x:Name="SearchBox" Grid.Column="5" Margin="5" SelectionChanged="FilterChanged"/>
         </Grid>
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0 0 0 10">
-            <Button Content="Добавить" Width="100" Margin="30 5" Click="Add_Click"/>
-            <Button Content="Редактировать" Width="100" Margin="30 5" Click="Edit_Click"/>
-            <Button Content="Удалить" Width="100" Margin="30 5" Click="Delete_Click"/>
-            <Button Content="Авторы" Width="100" Margin="30 5" Click="OpenAuthors_Click"/>
-            <Button Content="Жанры" Width="100" Margin="30 5" Click="OpenGenres_Click"/>
+            <Button Content="Добавить" Width="100" Margin="25 5" Click="Add_Click"/>
+            <Button Content="Редактировать" Width="100" Margin="25 5" Click="Edit_Click"/>
+            <Button Content="Удалить" Width="100" Margin="25 5" Click="Delete_Click"/>
+            <Button Content="Авторы" Width="100" Margin="25 5" Click="OpenAuthors_Click"/>
+            <Button Content="Жанры" Width="100" Margin="25 5" Click="OpenGenres_Click"/>
         </StackPanel>
         <DataGrid x:Name="BooksGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True">
             <DataGrid.Columns>
