@@ -1,0 +1,46 @@
+﻿<Window x:Class="DbContWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="0 0 0 10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Автор:" VerticalAlignment="Center" Margin="5"/>
+            <ComboBox x:Name="FilterAuthorBox" Grid.Column="1" Margin="5" SelectionChanged="FilterChanged"/>
+            <TextBlock Text="Жанр:" VerticalAlignment="Center" Margin="5" Grid.Column="2"/>
+            <ComboBox x:Name="FilterGenreBox" Grid.Column="3" Margin="5" SelectionChanged="FilterChanged"/>
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="5" Grid.Column="4"/>
+            <TextBox x:Name="SearchBox" Grid.Column="5" Margin="5" SelectionChanged="FilterChanged"/>
+        </Grid>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0 0 0 10">
+            <Button Content="Добавить" Width="100" Margin="30 5" Click="Add_Click"/>
+            <Button Content="Редактировать" Width="100" Margin="30 5" Click="Edit_Click"/>
+            <Button Content="Удалить" Width="100" Margin="30 5" Click="Delete_Click"/>
+            <Button Content="Авторы" Width="100" Margin="30 5" Click="OpenAuthors_Click"/>
+            <Button Content="Жанры" Width="100" Margin="30 5" Click="OpenGenres_Click"/>
+        </StackPanel>
+        <DataGrid x:Name="BooksGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Год" Binding="{Binding PublishYear}" Width="*"/>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
+                <DataGridTextColumn Header="Количество" Binding="{Binding QuantityInStock}" Width="*"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author.LastName}" Width="*"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

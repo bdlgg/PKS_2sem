@@ -1,0 +1,40 @@
+﻿<Window x:Class="DbContWPF.AddEditBookWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Книга" Height="400" Width="400">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Название"/>
+        <TextBox x:Name="TitleBox" Grid.Row="1" Margin="0 5"/>
+        
+        <TextBlock Text="Год" Grid.Row="2"/>
+        <TextBox x:Name="YearBox" Grid.Row="3" Margin="0 5"/>
+
+        <TextBlock Text="ISBN" Grid.Row="4"/>
+        <TextBox x:Name="IsbnBox" Grid.Row="5" Margin="0 5"/>
+
+        <TextBlock Text="Количество на складе" Grid.Row="6"/>
+        <TextBox x:Name="QuantityBox" Grid.Row="7" Margin="0 5"/>
+
+        <TextBlock Text="Автор" Grid.Row="8"/>
+        <ComboBox x:Name="AuthorBox" Grid.Row="9" Margin="0 5" DisplayMemberPath="LastName"/>
+
+        <TextBlock Text="Жанр" Grid.Row="10"/>
+        <ComboBox x:Name="GenreBox" Grid.Row="11" Margin="0 5" DisplayMemberPath="Name"/>
+        <Button Content="Сохранить" Grid.Row="12" Margin="0 10" Click="Save_Click"/>
+    </Grid>
+</Window>
