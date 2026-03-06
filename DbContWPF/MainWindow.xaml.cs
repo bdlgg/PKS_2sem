@@ -37,7 +37,7 @@ namespace DbContWPF
         }
         private void LoadBooks()
         {
-            BooksGrid.ItemsSource = _context.Books.Include(b => b.Author).Include(b => b.Genre).ToList();
+            BooksGrid.ItemsSource = _context.Books.Include(b => b.Authors).Include(b => b.Genres).ToList();
         }
         
         private void Add_Click(object sender, RoutedEventArgs e)
@@ -70,12 +70,12 @@ namespace DbContWPF
         }
         private void FilterChanged(object sender, RoutedEventArgs e)
         {
-            var query = _context.Books.Include(b => b.Author).Include(b => b.Genre).AsQueryable();
+            var query = _context.Books.Include(b => b.Authors).Include(b => b.Genres).AsQueryable();
             if (FilterAuthorBox.SelectedItem is Models.Author author && author.Id != 0)
-                query = query.Where(b => b.AuthorId == author.Id);
+                query = query.Where(b => b.Authors.Any(a => a.Id == author.Id));
             
             if (FilterGenreBox.SelectedItem is Models.Genre genre && genre.Id != 0) 
-                query = query.Where(b => b.GenreId == genre.Id);
+                query = query.Where(b => b.Genres.Any(g => g.Id == genre.Id));
             
             if (!string.IsNullOrWhiteSpace(SearchBox.Text))
                 query = query.Where(b => b.Title.Contains(SearchBox.Text));

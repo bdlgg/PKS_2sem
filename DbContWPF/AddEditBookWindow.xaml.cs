@@ -38,8 +38,14 @@ namespace DbContWPF
                 IsbnBox.Text = _book.ISBN;
                 QuantityBox.Text = _book.QuantityInStock.ToString();
 
-                AuthorBox.SelectedItem = AuthorBox.Items.Cast<Author>().FirstOrDefault(a => a.Id == _book.AuthorId);
-                GenreBox.SelectedItem = GenreBox.Items.Cast<Genre>().FirstOrDefault(g => g.Id == _book.GenreId);
+                foreach (var author in _book.Authors)
+                {
+                    AuthorBox.SelectedItems.Add(author);
+                }
+                foreach (var genre in _book.Genres)
+                {
+                    GenreBox.SelectedItems.Add(genre);
+                }
             }
         }
         private void Save_Click(object sender, RoutedEventArgs e)
@@ -50,11 +56,34 @@ namespace DbContWPF
                 _context.Books.Add(_book);
             }
             _book.Title = TitleBox.Text;
-            _book.PublishYear = int.Parse(YearBox.Text);
+            if (!int.TryParse(YearBox.Text, out int year)) 
+            {
+                MessageBox.Show("Год должен быть только числом");
+                return;
+            }
+            _book.PublishYear = year;
             _book.ISBN = IsbnBox.Text;
-            _book.QuantityInStock = int.Parse(QuantityBox.Text);
-            _book.AuthorId = (AuthorBox.SelectedItem as Author)!.Id;
-            _book.GenreId = (GenreBox.SelectedItem as Genre)!.Id;
+            if (IsbnBox.Text.Length != 13 || !IsbnBox.Text.All(char.IsDigit))
+            {
+                MessageBox.Show("ISBN должен состоять из 13 цифр");
+                return; 
+            }
+            if (!int.TryParse(QuantityBox.Text, out int quantity)) 
+            {
+                MessageBox.Show("Остаток должен быть только числом");
+                return;
+            }
+            _book.QuantityInStock = quantity;
+            _book.Authors.Clear();
+            foreach (Author author in AuthorBox.SelectedItems)
+            {
+                _book.Authors.Add(author);
+            }
+            _book.Genres.Clear();
+            foreach (Genre genre in GenreBox.SelectedItems)
+            {
+                _book.Genres.Add(genre);
+            }
             _context.SaveChanges();
             DialogResult = true;
             Close();

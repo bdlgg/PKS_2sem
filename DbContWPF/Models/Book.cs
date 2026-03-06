@@ -20,10 +20,15 @@ namespace DbContWPF.Models
         public int QuantityInStock { get; set; }
 
         //внешние ключи
-        public int AuthorId { get; set; }
-        public Author Author { get; set; } = null!;
-
-        public int GenreId { get; set; }
-        public Genre Genre { get; set; } = null!;
+        public List<Author> Authors { get; set; } = new();
+        public List<Genre> Genres { get; set; } = new();
+        public string AuthorsDisplay
+        {
+            get { return string.Join(", ", Authors.Select(a => a.LastName)); }
+        }
+        public string GenresDisplay
+        {
+            get { return string.Join(", ", Genres.Select(g => g.Name)); }
+        }
     }
 }

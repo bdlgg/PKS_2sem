@@ -38,8 +38,8 @@
                 <DataGridTextColumn Header="Год" Binding="{Binding PublishYear}" Width="*"/>
                 <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
                 <DataGridTextColumn Header="Количество" Binding="{Binding QuantityInStock}" Width="*"/>
-                <DataGridTextColumn Header="Автор" Binding="{Binding Author.LastName}" Width="*"/>
-                <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="*"/>
+                <DataGridTextColumn Header="Авторы" Binding="{Binding AuthorsDisplay}" Width="*"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding GenresDisplay}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>
