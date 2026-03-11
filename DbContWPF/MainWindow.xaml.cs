@@ -78,7 +78,7 @@ namespace DbContWPF
                 query = query.Where(b => b.Genres.Any(g => g.Id == genre.Id));
             
             if (!string.IsNullOrWhiteSpace(SearchBox.Text))
-                query = query.Where(b => b.Title.Contains(SearchBox.Text));
+                query = query.Where(b => b.Title.ToLower().Contains(SearchBox.Text.ToLower()));
             BooksGrid.ItemsSource = query.ToList();
         }
         private void OpenAuthors_Click(object sender, RoutedEventArgs e)

@@ -23,6 +23,11 @@ namespace DbContWPF
         }
         private void Save_Click(object sender, EventArgs e) 
         {
+            if(_context.Genres.Any(g => g.Name.ToLower() == NameBox.Text.ToLower() && (_genre == null || g.Id != _genre.Id)))
+            {
+                MessageBox.Show("Жанр с таким именем уже существует");
+                return;
+            }
             if (_genre == null)
             {
                 _genre = new Genre();

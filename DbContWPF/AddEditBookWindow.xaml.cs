@@ -73,6 +73,11 @@ namespace DbContWPF
                 MessageBox.Show("Остаток должен быть только числом");
                 return;
             }
+            if (quantity < 0)
+            {
+                MessageBox.Show("Остаток на складе не может быть меньше 0");
+                return;
+            }
             _book.QuantityInStock = quantity;
             _book.Authors.Clear();
             foreach (Author author in AuthorBox.SelectedItems)
